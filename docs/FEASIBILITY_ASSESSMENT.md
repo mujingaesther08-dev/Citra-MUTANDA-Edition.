@@ -1,48 +1,47 @@
-# Feasibility assessment — MUTANDA target
+# Évaluation de faisabilité — tablette MUTANDA
 
-**Assessment date:** 2026-12-17  
-**Status:** preliminary; no local build or device benchmark has been performed.
+**Mise à jour :** 17 décembre 2026  
+**Statut :** évaluation préliminaire basée sur les captures AIDA64 ; aucun build ni benchmark n'a encore été effectué.
 
-## Reported target
+## Profil confirmé par les captures
 
-- Android 7.0
-- Android userspace ABI reported as 32-bit
-- MediaTek MT6735, quad-core up to approximately 1.50 GHz
-- ARM Mali-T720
-- OpenGL ES 3.1
-- Approximately 2.8 GB RAM
+- Android 7.0.
+- CPU AArch64, type 64 bits.
+- ABI affichées : `arm64-v8a`, `armeabi-v7a`, `armeabi`.
+- MediaTek MT6735, quatre cœurs, jusqu'à environ 1,50 GHz.
+- GPU ARM Mali-T720.
+- OpenGL ES 3.1.
+- Vulkan indiqué comme pris en charge en version 1.0.
+- 2 874 Mo de RAM au total ; environ 1 968 Mo libres sur la capture.
 
-## Upstream requirements checked
+La présence de `arm64-v8a` corrige l'hypothèse précédente selon laquelle le matériel serait limité au 32 bits. Il faut encore confirmer la liste d'ABI réellement utilisée par le système Android via ADB.
 
-The current Azahar project documentation lists the following Android minimum requirements:
+## Exigences actuelles d'Azahar
 
-- Android 10.0 or newer, 64-bit
-- Snapdragon 835 SoC or better
-- OpenGL ES 3.2 or Vulkan 1.1
-- 2 GB RAM minimum; 4 GB recommended
+Le README officiel d'Azahar indique pour Android :
 
-Source: https://github.com/azahar-emu/azahar
+- Android 10.0 ou supérieur, en 64 bits ;
+- Snapdragon 835 ou supérieur ;
+- OpenGL ES 3.2 ou Vulkan 1.1 ;
+- 2 Go de RAM minimum, 4 Go recommandés.
 
-The archived Citra FAQ states that Android support requires a 64-bit operating system, Android 9.0 or newer, and OpenGL ES 3.2 or Vulkan 1.1. It also says official 32-bit operating systems are not planned.
+Source : https://github.com/azahar-emu/azahar
 
-Source: https://citra.azahar-emu.org/wiki/faq/
+## Évaluation
 
-## Preliminary conclusion
+La tablette dispose bien d'une architecture CPU 64 bits et d'une ABI `arm64-v8a`, ce qui ouvre une piste de compilation ARM64. Toutefois, Android 7.0 est inférieur au minimum Android 10 d'Azahar. Le Mali-T720 avec OpenGL ES 3.1 est également sous le niveau graphique annoncé ; le Vulkan 1.0 affiché est inférieur à Vulkan 1.1. Le MT6735 est très inférieur au Snapdragon 835 recommandé.
 
-The reported MUTANDA configuration falls below the documented Android OS, ABI, and graphics API requirements of current Azahar, and below the documented Android requirements in the archived Citra FAQ.
+**Conclusion :** une version actuelle officielle d'Azahar n'est pas une cible réaliste pour cette tablette. Une ancienne révision ou un port expérimental pourrait être étudié, mais cela ne garantit ni le démarrage ni des performances jouables. Le problème n'est pas simplement le 32/64 bits : Android, le GPU, les pilotes et la puissance CPU sont aussi des obstacles.
 
-Therefore, a current official Azahar Android build is not a realistic drop-in target for this tablet. This does **not** prove that no historical or heavily modified experimental build could ever start; it means such a port would be a separate engineering effort with a high likelihood of severe performance and compatibility limits.
+## Étapes de validation avant tout port
 
-No APK should be promised until the exact ABI, driver extensions, source revision, and build toolchain have been verified.
+1. Confirmer les ABI système avec ADB (`ro.product.cpu.abilist`).
+2. Identifier la version exacte de Citra MMJ.
+3. Capturer logcat au moment du crash.
+4. Relever les extensions graphiques et les pilotes réellement disponibles.
+5. Vérifier les exigences d'une révision historique candidate et sa licence.
+6. Compiler d'abord un petit test natif ARM64, avant de tenter un moteur 3DS complet.
 
-## Required next evidence
+## Décision
 
-1. Exact ABI list from Android (for example, `armeabi-v7a`).
-2. Full Citra MMJ version/build identifier.
-3. Android logcat captured while reproducing the crash.
-4. GPU extension list, not only the OpenGL ES version.
-5. A minimal native test build proving that the toolchain can target the device.
-
-## Decision gate
-
-Do not start a full emulator port until the above evidence establishes a plausible route. If the tablet is confirmed to be 32-bit Android 7 with only OpenGL ES 3.1, the recommended project outcome may be a documented feasibility result rather than an unusable APK.
+Ne pas annoncer d'APK tant qu'un test de compilation et un test de démarrage n'ont pas réussi sur l'appareil. Un build qui s'installe ne signifie pas que Pokémon Y ou Monster Hunter Generations fonctionnera à une vitesse acceptable.
