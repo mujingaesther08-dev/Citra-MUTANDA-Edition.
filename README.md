@@ -7,35 +7,34 @@ Projet de recherche visant à évaluer la faisabilité d'un émulateur Nintendo 
 ## Appareil cible rapporté
 
 - Android 7.0
-- MediaTek MT6735, quatre cœurs à environ 1,50 GHz
-- Environ 2,8 Go de RAM détectés
+- MediaTek MT6735, quatre cœurs jusqu'à environ 1,50 GHz
+- CPU AArch64 / 64 bits
+- ABI affichées par AIDA64 : `arm64-v8a`, `armeabi-v7a`, `armeabi`
+- Environ 2 874 Mo de RAM
 - GPU ARM Mali-T720
-- OpenGL ES 3.1
-- ABI Android rapportée : 32 bits
+- OpenGL ES 3.1 ; Vulkan 1.0 indiqué
 - Écran 1280 × 720
 
-Ces caractéristiques sont rapportées par les informations et captures communiquées pendant le diagnostic. Elles devront être confirmées sur l'appareil avant de fixer les options de compilation.
+Les ABI affichées doivent encore être confirmées au niveau du système Android. Voir [le profil détaillé](docs/DEVICE_PROFILE.md).
 
 ## Problème à diagnostiquer
 
 Citra MMJ affiche la liste des jeux, mais se ferme au lancement de Pokémon Y et de Monster Hunter Generations, avant le logo Nintendo 3DS. La version exacte de Citra MMJ et les journaux de plantage restent à collecter.
 
-## Objectif technique
+## État technique
 
-Étudier les causes du crash et déterminer si une base d'émulation 3DS peut être compilée et exécutée sur cette configuration. Les performances et la compatibilité dépendront notamment du processeur, des pilotes graphiques, de la mémoire, de l'ABI et de chaque jeu. Aucun fonctionnement universel n'est promis.
+L'architecture ARM64 est disponible selon AIDA64, mais Android 7.0, le Mali-T720 et les API graphiques rapportées sont en dessous des exigences actuelles d'Azahar. Une ancienne base de code ou un port expérimental devra être évalué avec prudence.
 
-## Feuille de route
+## Documentation
 
-1. Confirmer le modèle exact, la version Android et les ABI disponibles.
-2. Identifier la version de l'émulateur et collecter les journaux de plantage.
-3. Reproduire les crashs avec des tests légaux et reproductibles.
-4. Évaluer la compatibilité de la base de code, du GPU Mali-T720 et des pilotes.
-5. Définir une chaîne de compilation compatible avec le matériel.
-6. Mesurer les résultats jeu par jeu avant toute publication.
+- [Profil de l'appareil](docs/DEVICE_PROFILE.md)
+- [Feuille de route](docs/ROADMAP.md)
+- [Contraintes de compilation](docs/BUILD_CONSTRAINTS.md)
+- [Évaluation de faisabilité](docs/FEASIBILITY_ASSESSMENT.md)
 
 ## Respect des droits
 
-Aucun jeu commercial, firmware, clé système ou contenu protégé n'est distribué dans ce dépôt. Toute base de code réutilisée devra conserver ses mentions et respecter sa licence, notamment les obligations applicables aux logiciels libres.
+Aucun jeu commercial, firmware, clé système ou contenu protégé n'est distribué dans ce dépôt. Toute base de code réutilisée devra conserver ses mentions et respecter sa licence.
 
 ## Avertissement
 
