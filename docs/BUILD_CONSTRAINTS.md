@@ -3,25 +3,30 @@
 ## Plateforme cible rapportée
 
 - Android 7.0 (API 24)
-- ABI rapportée : 32 bits, à confirmer précisément
-- MediaTek MT6735
+- CPU AArch64 / 64 bits selon AIDA64
+- ABI affichées par AIDA64 : `arm64-v8a`, `armeabi-v7a`, `armeabi`
+- ABI réellement exposées par Android : à confirmer par ADB
+- MediaTek MT6735, quatre cœurs jusqu'à environ 1,50 GHz
 - GPU ARM Mali-T720
 - OpenGL ES 3.1
-- Environ 2,8 Go de RAM détectés
+- Vulkan 1.0 indiqué par AIDA64
+- Environ 2,8 Go de RAM
 
 ## Points à vérifier avant compilation
 
-1. La base de code choisie prend-elle encore en charge Android 7.0 ?
-2. Le NDK et la chaîne de compilation peuvent-ils produire les bibliothèques pour l'ABI exacte de l'appareil ?
-3. Les bibliothèques natives requises sont-elles disponibles pour cette ABI ?
-4. Les extensions OpenGL ES requises existent-elles dans le pilote Mali-T720 ?
-5. La mémoire disponible permet-elle l'initialisation du moteur et le chargement des jeux ?
-6. Les exigences de licence et de redistribution sont-elles respectées ?
+1. Confirmer les ABI système avec `getprop ro.product.cpu.abilist`.
+2. Vérifier si le système expose un runtime 64 bits, et pas seulement un CPU 64 bits.
+3. Vérifier la prise en charge d'Android 7.0 par la révision source choisie.
+4. Vérifier que le NDK et toutes les dépendances produisent des bibliothèques pour `arm64-v8a`.
+5. Vérifier les extensions OpenGL ES/Vulkan réellement exposées par le pilote Mali-T720.
+6. Mesurer la mémoire disponible pendant le lancement du moteur.
+7. Confirmer les exigences de licence et de redistribution.
 
 ## Limites et risques
 
-- Un processeur 64 bits ne signifie pas que le système Android installé accepte les applications 64 bits.
-- OpenGL ES 3.1 ne garantit pas la présence de toutes les extensions requises.
+- La liste AIDA64 des ABI prises en charge ne prouve pas à elle seule que le système Android installé peut exécuter une application 64 bits.
+- OpenGL ES 3.1 et Vulkan 1.0 rapporté sont inférieurs aux exigences graphiques annoncées par Azahar aujourd'hui.
+- Le MT6735 est très inférieur à la classe de processeur recommandée par Azahar.
 - Une interface qui démarre ne prouve pas que le moteur 3DS peut initialiser le rendu.
 - Une compilation réussie ne garantit ni le démarrage des jeux ni une vitesse jouable.
 - Android 7.0 et les pilotes anciens peuvent limiter fortement les bases de code récentes.
